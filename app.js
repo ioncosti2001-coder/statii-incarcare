@@ -141,21 +141,35 @@ function initSearch(){
 }
 
 /* ---------- location ---------- */
-function setMe(p,center){ state.me={lat:p.coords.latitude,lng:p.coords.longitude}; if(!gmap) return;
-  const pos=state.me; if(!meMarker){ meMarker=new google.maps.Marker({map:gmap,position:pos,zIndex:999999,clickable:false,icon:{path:google.maps.SymbolPath.CIRCLE,scale:8,fillColor:'#4DA3FF',fillOpacity:1,strokeColor:'#fff',strokeWeight:3}}); meCircle=new google.maps.Circle({map:gmap,center:pos,radius:p.coords.accuracy||50,fillColor:'#4DA3FF',fillOpacity:.14,strokeWeight:0,clickable:false}); }
-  else { meMarker.setPosition(pos); meCircle.setCenter(pos); meCircle.setRadius(p.coords.accuracy||50); }
-  if(center){ gmap.panTo(pos); if(gmap.getZoom()<12) gmap.setZoom(12); }
-  renderList(); }
-let watching=false;
-function locate(center){ if(!navigator.geolocation){ return; }
-  navigator.geolocation.getCurrentPosition(p=>setMe(p,center),()=>{ if(center) banner('Nu pot folosi locația. Permite accesul la locație în setări.'); },{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
-  if(!watching){ watching=true; navigator.geolocation.watchPosition(p=>{ const o=state.me; setMe(p,false); },()=>{},{enableHighAccuracy:true,maximumAge:15000}); } }
-function banner(t){ const b=$('#banner'); b.textContent=t; b.hidden=false; setTimeout(()=>b.hidden=true,6000); }
+let firstFix=true, lastDraw=null, pendingCenter=false;
+function drawMe(){ if(!gmap||!state.me) return; const pos=state.me;
+  if(!meMarker){ meMarker=new google.maps.Marker({map:gmap,position:pos,zIndex:999999,clickable:false,icon:{path:google.maps.SymbolPath.CIRCLE,scale:8,fillColor:'#4285F4',fillOpacity:1,strokeColor:'#fff',strokeWeight:3}});
+    meCircle=new google.maps.Circle({map:gmap,center:pos,radius:state.acc||50,fillColor:'#4285F4',fillOpacity:.15,strokeColor:'#4285F4',strokeOpacity:.3,strokeWeight:1,clickable:false}); }
+  else { meMarker.setPosition(pos); meCircle.setCenter(pos); meCircle.setRadius(state.acc||50); } }
+function centerOnMe(){ if(!gmap||!state.me) return; gmap.panTo(state.me); if(gmap.getZoom()<14) gmap.setZoom(15); }
+function setMe(p){ state.me={lat:p.coords.latitude,lng:p.coords.longitude}; state.acc=p.coords.accuracy; locOk=true; $('#fab').classList.remove('off');
+  drawMe();
+  if(firstFix||pendingCenter){ if(gmap){ centerOnMe(); firstFix=false; pendingCenter=false; } else pendingCenter=true; }
+  const now=Date.now(); if(!lastDraw||now-lastDraw>2500){ lastDraw=now; renderList(); } }
+let watching=false, locOk=false, hintShown=false;
+function locError(err){ const denied=err&&err.code===1;
+  if(!denied && state.me) return; // temporary GPS hiccup: keep last position
+  $('#fab').classList.add('off');
+  if(!hintShown||denied){ hintShown=true; banner(denied?'Locația este blocată. Permite accesul la locație pentru acest site în setările browserului, apoi apasă butonul de locație.':'Nu pot obține locația acum. Verifică dacă GPS-ul este pornit.',10000); } }
+function startWatch(){ if(watching) return;
+  if(!navigator.geolocation){ banner('Telefonul nu permite accesul la locație.',8000); return; }
+  watching=true;
+  navigator.geolocation.watchPosition(setMe,locError,{enableHighAccuracy:true,maximumAge:5000,timeout:20000}); }
+function locate(){ // "my location" button: recenter, or (re)start + ask permission
+  if(state.me&&locOk){ centerOnMe(); return; }
+  startWatch();
+  if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>{ setMe(p); centerOnMe(); },locError,{enableHighAccuracy:true,maximumAge:5000,timeout:20000}); }
+function banner(t,ms){ const b=$('#banner'); b.textContent=t; b.hidden=false; clearTimeout(banner._t); banner._t=setTimeout(()=>b.hidden=true,ms||6000); }
 
 /* ---------- boot ---------- */
 async function boot(){
   initSheet(); initSearch();
-  $('#fab').onclick=()=>locate(true);
+  $('#fab').onclick=locate;
   $('#lyGroup').onclick=e=>{ state.showG=!state.showG; e.currentTarget.classList.toggle('on',state.showG); e.currentTarget.setAttribute('aria-pressed',state.showG); refresh(); };
   $('#lyOpen').onclick=e=>{ state.showO=!state.showO; e.currentTarget.classList.toggle('on',state.showO); e.currentTarget.setAttribute('aria-pressed',state.showO); $('#tabO').hidden=!state.showO; if(!state.showO&&state.tab==='O') setTab('G'); refresh(); };
   const [sj,bj]=await Promise.all([fetch('data/stations.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/bfe.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)]);
@@ -171,8 +185,8 @@ async function boot(){
     gmap.addListener('click',()=>{ if(!$('#detail').hidden) closeDetail(); });
     let t=null; gmap.addListener('idle',()=>{ clearTimeout(t); t=setTimeout(()=>{ if(!state.me) renderList(); },300); });
     buildMarkers(); refresh(); window.__ready=true;
-    if(state.me) setMe({coords:{latitude:state.me.lat,longitude:state.me.lng,accuracy:50}},false);
-    setTimeout(()=>locate(false),600);
+    if(state.me){ drawMe(); if(firstFix){ centerOnMe(); firstFix=false; } }
+    setTimeout(startWatch,600);
   }catch(e){ console.warn(e); banner('Harta Google nu s-a putut încărca. Lista rămâne disponibilă.'); setTimeout(()=>locate(false),600); }
   if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
