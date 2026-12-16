@@ -172,7 +172,7 @@ async function boot(){
   $('#fab').onclick=locate;
   $('#lyGroup').onclick=e=>{ state.showG=!state.showG; e.currentTarget.classList.toggle('on',state.showG); e.currentTarget.setAttribute('aria-pressed',state.showG); refresh(); };
   $('#lyOpen').onclick=e=>{ state.showO=!state.showO; e.currentTarget.classList.toggle('on',state.showO); e.currentTarget.setAttribute('aria-pressed',state.showO); $('#tabO').hidden=!state.showO; if(!state.showO&&state.tab==='O') setTab('G'); refresh(); };
-  const [sj,bj]=await Promise.all([fetch('data/stations.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/bfe.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)]);
+  const [sj,bj]=await Promise.all([fetch('data/stations.json?v=202612160152',{cache:'no-cache'}).then(r=>r.json()),fetch('data/bfe.json?v=202612160152',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)]);
   state.group=sj.stations.map(s=>Object.assign(s,{_k:norm([s.name,s.address,s.network,s.brand].join(' '))}));
   if(bj){ state.open=bj.rows.map((r,i)=>({id:'o'+i,lat:r[0],lng:r[1],network:bj.nets[r[2]],name:r[3],address:r[4],kw:r[5],n:r[6],dc:!!r[7],src:r[8]?'OSM':'BFE',_k:norm([r[3],r[4],bj.nets[r[2]]].join(' '))})); }
   window.__meta=sj.meta;
@@ -188,6 +188,8 @@ async function boot(){
     if(state.me){ drawMe(); if(firstFix){ centerOnMe(); firstFix=false; } }
     setTimeout(startWatch,600);
   }catch(e){ console.warn(e); banner('Harta Google nu s-a putut încărca. Lista rămâne disponibilă.'); setTimeout(()=>locate(false),600); }
-  if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) { let hadController=!!navigator.serviceWorker.controller, reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!hadController){ hadController=true; return; } if(reloaded) return; reloaded=true; try{ if(sessionStorage.getItem('si-reloaded')===('si-'+'202612160140')) return; sessionStorage.setItem('si-reloaded','si-202612160140'); }catch(e){} location.reload(); });
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ r.update().catch(()=>{}); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) r.update().catch(()=>{}); }); }).catch(()=>{}); }
 }
 boot();
