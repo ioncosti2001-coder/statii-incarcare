@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-16 01:59",
+  "generated": "2026-12-16 17:16",
   "chat_period": {
    "from": "2026-11-25",
    "to": "2026-12-16"
@@ -17,25 +17,26 @@
    "Altele"
   ],
   "counts": {
-   "group_stations": 90,
+   "group_stations": 85,
    "group_stations_total_in_chat": 101,
    "filter": "none",
    "network_layer": true,
-   "open_data_stations": 1912,
+   "open_data_stations": 1652,
    "open_data_per_network": {
-    "Move": 663,
+    "Move": 662,
     "Migrol": 231,
     "Electra": 19,
-    "Energie360": 408,
-    "Swisscharge": 466,
+    "Energie360": 150,
+    "Swisscharge": 465,
     "Gofast": 124,
     "Be Charge": 1
    },
    "open_data_by_source": {
-    "BFE": 1786,
+    "BFE": 1526,
     "OSM": 126
    },
-   "open_data_removed_as_duplicate_of_group_station": 57
+   "open_data_removed_as_duplicate_of_group_station": 57,
+   "open_data_removed_joya": 260
   }
  },
  "stations": [
@@ -253,37 +254,6 @@
    "suggested_by_operator": false,
    "network_source": "OSM",
    "network_conflict": false,
-   "outside_ch": false,
-   "note": null
-  },
-  {
-   "id": "s007",
-   "name": "JOYA Zürich-Dietikon",
-   "network": "Gofast",
-   "brand": "Gofast",
-   "address": "Silbernstrasse 12, 8953 Dietikon",
-   "lat": 47.417319,
-   "lng": 8.394843,
-   "precision": "verified",
-   "kind": "pin",
-   "kw": 150.0,
-   "dc": true,
-   "n_points": 2,
-   "plugs": [
-    "CCS Combo 2 Plug (Cable Attached)"
-   ],
-   "requests": 4,
-   "started_ok": 1,
-   "started_probable": 1,
-   "failed": 2,
-   "first_seen": "2026-11-27",
-   "last_confirmed": "2026-11-28 16:51",
-   "last_started": "2026-11-29 19:33",
-   "last_failed": "2026-11-28 18:04",
-   "status": "started",
-   "suggested_by_operator": false,
-   "network_source": "OSM+BFE",
-   "network_conflict": true,
    "outside_ch": false,
    "note": null
   },
@@ -1048,38 +1018,6 @@
    "note": null
   },
   {
-   "id": "s036",
-   "name": "JOYA Thurau Nord",
-   "network": "Gofast",
-   "brand": "Gofast",
-   "address": "Raststätte Thurau Nord, 9523 Zuzwil",
-   "lat": 47.460974,
-   "lng": 9.094676,
-   "precision": "verified",
-   "kind": "pin",
-   "kw": 385.0,
-   "dc": true,
-   "n_points": 9,
-   "plugs": [
-    "CCS Combo 2 Plug (Cable Attached)",
-    "CHAdeMO"
-   ],
-   "requests": 1,
-   "started_ok": 0,
-   "started_probable": 1,
-   "failed": 0,
-   "first_seen": "2026-12-05",
-   "last_confirmed": null,
-   "last_started": "2026-12-05 01:59",
-   "last_failed": null,
-   "status": "started",
-   "suggested_by_operator": false,
-   "network_source": "OSM+BFE",
-   "network_conflict": true,
-   "outside_ch": false,
-   "note": null
-  },
-  {
    "id": "s037",
    "name": "Fastned Rastplatz Lenzburg",
    "network": "Fastned",
@@ -1231,38 +1169,6 @@
    "network_conflict": false,
    "outside_ch": false,
    "note": "În baza BFE apare sub Energie 360, dar numele stației este MOVE."
-  },
-  {
-   "id": "s043",
-   "name": "JOYA Zürich-Adliswil",
-   "network": "Gofast",
-   "brand": "Gofast",
-   "address": "Zürichstrasse 114, 8134 Adliswil",
-   "lat": 47.327707,
-   "lng": 8.530184,
-   "precision": "verified",
-   "kind": "pin",
-   "kw": 385.0,
-   "dc": true,
-   "n_points": 5,
-   "plugs": [
-    "CCS Combo 2 Plug (Cable Attached)",
-    "CHAdeMO"
-   ],
-   "requests": 2,
-   "started_ok": 0,
-   "started_probable": 1,
-   "failed": 0,
-   "first_seen": "2026-12-07",
-   "last_confirmed": null,
-   "last_started": "2026-12-08 15:38",
-   "last_failed": null,
-   "status": "started",
-   "suggested_by_operator": false,
-   "network_source": "OSM+BFE",
-   "network_conflict": true,
-   "outside_ch": false,
-   "note": null
   },
   {
    "id": "s044",
@@ -1939,37 +1845,6 @@
    "suggested_by_operator": false,
    "network_source": "BFE",
    "network_conflict": false,
-   "outside_ch": false,
-   "note": null
-  },
-  {
-   "id": "s071",
-   "name": "JOYA Zürich-Airport II",
-   "network": "Energie360",
-   "brand": "Joya",
-   "address": "Frachtstrasse, 8302 Kloten",
-   "lat": 47.453195,
-   "lng": 8.56849,
-   "precision": "verified",
-   "kind": "addr",
-   "kw": 200.0,
-   "dc": true,
-   "n_points": 4,
-   "plugs": [
-    "CCS Combo 2 Plug (Cable Attached)"
-   ],
-   "requests": 1,
-   "started_ok": 0,
-   "started_probable": 1,
-   "failed": 0,
-   "first_seen": "2026-11-26",
-   "last_confirmed": null,
-   "last_started": "2026-11-26 21:39",
-   "last_failed": null,
-   "status": "started",
-   "suggested_by_operator": false,
-   "network_source": "BFE",
-   "network_conflict": true,
    "outside_ch": false,
    "note": null
   },
@@ -2687,38 +2562,6 @@
    "suggested_by_operator": true,
    "network_source": null,
    "network_conflict": false,
-   "outside_ch": false,
-   "note": null
-  },
-  {
-   "id": "s099",
-   "name": "JOYA Sattel",
-   "network": "Gofast",
-   "brand": "Gofast",
-   "address": "Kreisel 1, 6417 Sattel",
-   "lat": 47.079047,
-   "lng": 8.634439,
-   "precision": "verified",
-   "kind": "addr",
-   "kw": 120.0,
-   "dc": true,
-   "n_points": 3,
-   "plugs": [
-    "CCS Combo 2 Plug (Cable Attached)",
-    "CHAdeMO"
-   ],
-   "requests": 1,
-   "started_ok": 0,
-   "started_probable": 1,
-   "failed": 0,
-   "first_seen": "2026-12-12",
-   "last_confirmed": null,
-   "last_started": "2026-12-12 23:23",
-   "last_failed": null,
-   "status": "started",
-   "suggested_by_operator": false,
-   "network_source": "OSM+BFE",
-   "network_conflict": true,
    "outside_ch": false,
    "note": null
   },
