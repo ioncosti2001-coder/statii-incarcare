@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-16 01:58",
+  "generated": "2026-12-16 01:59",
   "chat_period": {
    "from": "2026-11-25",
    "to": "2026-12-16"
@@ -21,21 +21,21 @@
    "group_stations_total_in_chat": 101,
    "filter": "none",
    "network_layer": true,
-   "open_data_stations": 1919,
+   "open_data_stations": 1912,
    "open_data_per_network": {
     "Move": 663,
     "Migrol": 231,
-    "Electra": 21,
-    "Energie360": 410,
-    "Swisscharge": 467,
-    "Gofast": 126,
+    "Electra": 19,
+    "Energie360": 408,
+    "Swisscharge": 466,
+    "Gofast": 124,
     "Be Charge": 1
    },
    "open_data_by_source": {
-    "BFE": 1791,
-    "OSM": 128
+    "BFE": 1786,
+    "OSM": 126
    },
-   "open_data_removed_as_duplicate_of_group_station": 50
+   "open_data_removed_as_duplicate_of_group_station": 57
   }
  },
  "stations": [
