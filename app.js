@@ -40,7 +40,7 @@ function groupIcon(s){
 }
 function openIcon(net){ const c=col(net); const svg='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="7" fill="'+c+'" fill-opacity=".92" stroke="#0B0D12" stroke-width="2"/><path d="M10.8 5.5L7 10.6h2.5L8.8 14.5l3.9-5.2h-2.6z" fill="#0B0D12"/></svg>'; return {url:svgUrl(svg),scaledSize:new google.maps.Size(20,20),anchor:new google.maps.Point(10,10)}; }
 const clusterRenderer={render:({count,position})=>{ const r=count<50?17:count<200?21:26;
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+(r*2+8)+'" height="'+(r*2+8)+'"><circle cx="'+(r+4)+'" cy="'+(r+4)+'" r="'+(r+3)+'" fill="#5BE3A8" fill-opacity=".22"/><circle cx="'+(r+4)+'" cy="'+(r+4)+'" r="'+r+'" fill="#17202a" stroke="#5BE3A8" stroke-width="2"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="'+(r>20?14:13)+'" fill="#F2F4F8">'+count+'</text></svg>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+(r*2+8)+'" height="'+(r*2+8)+'"><circle cx="'+(r+4)+'" cy="'+(r+4)+'" r="'+(r+3)+'" fill="#0E8F5E" fill-opacity=".2"/><circle cx="'+(r+4)+'" cy="'+(r+4)+'" r="'+r+'" fill="#ffffff" stroke="#0E8F5E" stroke-width="2"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="'+(r>20?14:13)+'" fill="#17202B">'+count+'</text></svg>';
   return new google.maps.Marker({position,icon:{url:svgUrl(svg),scaledSize:new google.maps.Size(r*2+8,r*2+8),anchor:new google.maps.Point(r+4,r+4)},zIndex:100+count}); }};
 
 function buildMarkers(){
@@ -181,7 +181,7 @@ async function boot(){
   try{
     window.gm_authFailure=function(){ banner('Google Maps nu s-a încărcat (cheie/restricții). Lista funcționează.'); };
     await loadGoogle(key);
-    gmap=new google.maps.Map($('#map'),{center:{lat:47.3969,lng:8.5217},zoom:10,disableDefaultUI:true,clickableIcons:false,gestureHandling:'greedy',backgroundColor:'#0B0D12',styles:NIGHT_STYLE});
+    gmap=new google.maps.Map($('#map'),{center:{lat:47.3969,lng:8.5217},zoom:10,disableDefaultUI:true,clickableIcons:false,gestureHandling:'greedy',backgroundColor:'#ffffff'});
     gmap.addListener('click',()=>{ if(!$('#detail').hidden) closeDetail(); });
     let t=null; gmap.addListener('idle',()=>{ clearTimeout(t); t=setTimeout(()=>{ if(!state.me) renderList(); },300); });
     buildMarkers(); refresh(); window.__ready=true;
