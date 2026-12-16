@@ -1,5 +1,5 @@
 // Service worker: app shell + data are NETWORK-FIRST (always fresh when online), cache is only an offline fallback.
-const V = 'si-202612160156';
+const V = 'si-202612160158';
 const SHELL = ['./', 'index.html', 'app.js', 'app.css', 'config.js', 'manifest.webmanifest', 'vendor/markerclusterer.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   // precache bypassing the HTTP cache so the fallback copy is current
